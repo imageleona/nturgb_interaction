@@ -38,7 +38,7 @@ def _save_history_plots(history: dict, save_dir: str):
 def train_model():
     p = argparse.ArgumentParser(description="ST-GCN training (NTU RGB+D 120)")
     p.add_argument("--data-dir", default=_DEFAULT_DATA_DIR, help="Root folder with *train.json files")
-    p.add_argument("--epochs", type=int, default=100)
+    p.add_argument("--epochs", type=int, default=200)
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--lr", type=float, default=0.001)
     p.add_argument("--val-ratio", type=float, default=0.2)
@@ -87,7 +87,8 @@ def train_model():
     ).to(device)
     optimizer = optim.Adam(model.parameters(), lr=args.lr, weight_decay=0.0005)
     criterion = nn.CrossEntropyLoss()
-    scheduler = optim.lr_scheduler.MultiStepLR(optimizer, milestones=[50, 120], gamma=0.1)
+    milestones = [int(args.epochs * 0.5), int(args.epochs * 0.75)]
+    scheduler = optim.lr_scheduler.MultiStepLR(optimizer, milestones=milestones, gamma=0.1)
 
     if use_wandb:
         wandb.init(

@@ -172,7 +172,8 @@ def test_model():
             config={**cfg, "checkpoint_dir": TRAIN_OUTPUT_FOLDER},
         )
 
-    test_dataset = KarateDataset(DATA_DIR, class_names=cfg["classes"], mode="test")
+    test_dataset = KarateDataset(DATA_DIR, class_names=cfg["classes"], mode="test",
+                                 num_frames=cfg.get("num_frames"))
     test_loader = DataLoader(test_dataset, batch_size=32, shuffle=False)
 
     model = STGCN(
